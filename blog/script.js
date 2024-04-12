@@ -3,6 +3,8 @@
   const authorUrl = "mailto:henriquegogo@gmail.com";
 
   document.write(`
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-148425923-1"></script>
     <script>

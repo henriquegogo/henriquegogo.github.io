@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css">
 <script src="script.js"></script>
 
 <title>De volta ao básico - Por que HTML puro é o bastante</title>
@@ -16,7 +14,7 @@
 
 <img style="float:right" src="images/henriquegogo.jpg" />
 
-<p>Este possivelmente é mais um destes. Mas deixe-me explicar antes de se tornar só mais um "blog de único post
+<p>Este possivelmente é mais um destes. Mas deixe-me explicar antes de se tornar só mais um "blog de único post".
 <p>Sempre fui uma pessoa minimalista. Desde os meus tempos mais remotos com o IBM 486SX que tínhamos em casa, eu buscava aplicativos e joguinhos que coubessem em apenas num disquete. "Se passar de 1.44MB, é grande e não vale a pena".
 <p>Nessa minha jornada pela internet, já iniciei (e abandonei) diversos outros blogs. Meu primeiro provavelmente foi no Blogspot. Com a popularidade do wordpress.com, não havia quem não tivesse um, e por muito tempo foi a plataforma principal de criação e publicação de blogs
 <p>Nesse tempo fui muito produtivo em posts. Foquei em posts de tecnologia e nessa época estava bem envolvido com a comunidade local de desenvolvimento. Reviews de eventos de tecnologia locais, versões novas de softwares, dicas de linux, tudo o que "vinha na telha".
@@ -39,14 +37,12 @@
 
 <p>Isso mesmo, sem <code>head</code> ou <code>body</code>. Na verdade o navegador irá se encarregar de fazer o "trabalho sujo". E sim, este é o mínimo que gera um código válido para os critérios da W3C.
 <p>Mas o mínimo não significa o melhor. Como sei que irei escrever em português e nossa língua possui acentos e caracteres que podem dar problemas de encoder dependendo do navegador dos visitantes, faz-se necessário adicionar uma declaração de charset.
-<p>Outra questão que nos dias de hoje se faz necessário é criar um viewport compatível com celulares. Não há nada mais chato do que abrir aquele site com letras minúsculas no celular.
 <p>Outra coisa que é óbvia: um site sem conteúdo não é propriamente um site com utilidade. A questão aqui é que não necessariamente precisamos declarar um body e toda a sua estrutura de aninhamento. Basta sair escrevendo abaixo do título utilizando tags simples de html.
 
 <pre>
 &lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
 &lt;title&gt;Title&lt;/title&gt;
 
 &lt;h1&gt;My post title&lt;/h1&gt;
@@ -81,11 +77,10 @@ I hope you like it!
 &lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-&lt;title&gt;Welcome to Jekyll!&lt;/title&gt;
+&lt;title&gt;Welcome to my Blog!&lt;/title&gt;
 
 &lt;h1&gt;Welcome&lt;/h1&gt;
-&lt;p&gt;&lt;b&gt;Hello world&lt;/b&gt;, this is my first Jekyll blog post.
+&lt;p&gt;&lt;b&gt;Hello world&lt;/b&gt;, this is my first blog post.
 &lt;p&gt;I hope you like it!
 </pre>
 
@@ -98,23 +93,21 @@ I hope you like it!
 <p>Para a primeira questão, nada muito além do trivial: vamos criar uma referência para um arquivo de estilo externo que se repetirá em todas as páginas do site. Concorda comigo que esse arquivo de estilo também se repetirá invariavelmente para todas as páginas? Qualquer regra específica de formatação, usemos class ou ids.
 <p>Mas e menu? E o topo, minha logo, mensagem de copyright? Bem, para isso existe javascript. Perceba que focamos até então no essencial, que é o conteúdo. Robôs de busca, indexadores, crawlers tem uma trabalheira para limpar o conteúdo desnecessário e entender o site de forma a mostrar só o que é importante. Estamos fazendo isso "de graça" para essa legião de robôs.
 <p>Com javascript adicionemos esses elementos cosméticos. A vantagem de fazer isso dinamicamente com javascript ao invés de gerar todo o HTML é que o conteúdo principal estará completamente carregado antes mesmo de menu, logo etc. Outra vantagem é que se quisermos alterar o tema ou mudar algum elemento na tela não precisamos gerar novamente todas as páginas com essa alteração, mas apenas mudar o que o javascript vai adicionar.
-<p>Para deixar tudo preparado, adicionemos as tags <code>link</code> e <code>script</code> à nossa página:
+<p>Com o intuito de diminuir ainda mais nosso header, deixemos o javascript inserir a tag link stylesheet programaticamente.
 
 <pre>
 &lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-&lt;link rel="stylesheet" href="style.css"&gt;
 &lt;script src="script.js"&gt;&lt;/script&gt;
-&lt;title&gt;Welcome to Jekyll!&lt;/title&gt;
+&lt;title&gt;Welcome to my Blog!&lt;/title&gt;
 
 &lt;h1&gt;Welcome&lt;/h1&gt;
-&lt;p&gt;&lt;b&gt;Hello world&lt;/b&gt;, this is my first Jekyll blog post.
+&lt;p&gt;&lt;b&gt;Hello world&lt;/b&gt;, this is my first blog post.
 &lt;p&gt;I hope you like it!
 </pre>
 
-<p>Pronto, agora chegamos no nosso cabeçalho definitivo. Tudo o que está acima desta linha branca separando o conteúdo do header precisa ser repetido em todas as páginas do site. Entenda isso como uma convenção. São 7 linhas que jamais mudarão (exceto o conteúdo de <code>title</code> que muda para cada post). Aconselho criar um template vazio para daí copiar e criar novos posts.
+<p>Pronto, agora chegamos no nosso cabeçalho definitivo. Tudo o que está acima desta linha branca separando o conteúdo do header precisa ser repetido em todas as páginas do site. Entenda isso como uma convenção. São poucas linhas que jamais mudarão (exceto o conteúdo de <code>title</code> que muda para cada post). Aconselho criar um template vazio para daí copiar e criar novos posts.
 
 <h2>Mas onde eu quero chegar?</h2>
 
